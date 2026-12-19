@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Online Quiz Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HOME PAGE -->
+    <section class="container" id="homePage">
+        <nav class="navbar">
+            <h2>🎓 Quiz Master</h2>
+            <span>Learn • Practice • Excel</span>
+        </nav>
+
+        <div class="hero">
+            <div>
+                <h1>Welcome to Quiz Master!</h1>
+                <p>Test Your Knowledge, Track Your Progress & Achieve More!</p>
+                <h2>✨ Learn Smart. Score Better.</h2>
+            </div>
+            <div class="hero-art">📚 💻 🏆</div>
+        </div>
+
+        <div class="portal-grid">
+            <div class="portal-card student-card">
+                <div class="portal-icon">🎓</div>
+                <h2>Student Portal</h2>
+                <p>Attend quizzes and track your performance.</p>
+                <button onclick="showPage('studentLoginPage')">
+                    Login as Student
+                </button>
+                <button class="secondary-btn"
+                    onclick="showPage('studentRegisterPage')">
+                    Student Registration
+                </button>
+            </div>
+
+            <div class="portal-card teacher-card">
+                <div class="portal-icon">👩‍🏫</div>
+                <h2>Teacher Portal</h2>
+                <p>Create quizzes and manage student performance.</p>
+                <button onclick="showPage('teacherLoginPage')">
+                    Login as Teacher
+                </button>
+                <button class="secondary-btn"
+                    onclick="showPage('teacherRegisterPage')">
+                    Teacher Registration
+                </button>
+            </div>
+        </div>
+
+        <div class="features">
+            <div>⏱️<h3>Timed Quizzes</h3><p>Challenge Yourself</p></div>
+            <div>📊<h3>Performance Reports</h3><p>Track Your Growth</p></div>
+            <div>🏆<h3>Leaderboard</h3><p>Celebrate Progress</p></div>
+            <div>📝<h3>Quiz Creation</h3><p>Teacher Tools</p></div>
+        </div>
+
+        <footer>💜 Quiz Master | Empowering Students, Supporting Teachers</footer>
+    </section>
+
+    <!-- STUDENT REGISTRATION -->
+    <section class="container hidden" id="studentRegisterPage">
+        <h1>🎓 Student Registration</h1>
+
+        <input id="studentName" placeholder="Student Name">
+        <input id="usn" placeholder="USN">
+        <input id="branch" placeholder="Branch">
+        <input id="semester" type="number" placeholder="Semester">
+        <input id="studentPassword" type="password" placeholder="Create Password">
+
+        <button onclick="registerStudent()">Register</button>
+        <button class="secondary-btn" onclick="showPage('studentLoginPage')">
+            Already Registered? Login
+        </button>
+        <button class="back-btn" onclick="showPage('homePage')">Back Home</button>
+    </section>
+
+    <!-- STUDENT LOGIN -->
+    <section class="container hidden" id="studentLoginPage">
+        <h1>👨‍🎓 Student Login</h1>
+        <input id="loginUSN" placeholder="Enter USN">
+        <input id="loginStudentPassword" type="password" placeholder="Enter Password">
+
+        <button onclick="loginStudent()">Login</button>
+        <button class="secondary-btn"
+            onclick="showPage('studentRegisterPage')">
+            New Student? Register
+        </button>
+        <button class="back-btn" onclick="showPage('homePage')">Back Home</button>
+    </section>
+
+    <!-- TEACHER REGISTRATION -->
+    <section class="container hidden" id="teacherRegisterPage">
+        <h1>👩‍🏫 Teacher Registration</h1>
+
+        <input id="teacherName" placeholder="Teacher Name">
+        <input id="teacherEmail" type="email" placeholder="Email Address">
+        <input id="teacherSubject" placeholder="Subject / Department">
+        <input id="teacherPassword" type="password" placeholder="Create Password">
+
+        <button onclick="registerTeacher()">Register as Teacher</button>
+        <button class="secondary-btn"
+            onclick="showPage('teacherLoginPage')">
+            Already Registered? Login
+        </button>
+        <button class="back-btn" onclick="showPage('homePage')">Back Home</button>
+    </section>
+
+    <!-- TEACHER LOGIN -->
+    <section class="container hidden" id="teacherLoginPage">
+        <h1>👩‍🏫 Teacher Login</h1>
+
+        <input id="loginTeacherEmail" type="email" placeholder="Email Address">
+        <input id="loginTeacherPassword" type="password" placeholder="Password">
+
+        <button onclick="loginTeacher()">Login</button>
+        <button class="secondary-btn"
+            onclick="showPage('teacherRegisterPage')">
+            New Teacher? Register
+        </button>
+        <button class="back-btn" onclick="showPage('homePage')">Back Home</button>
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+    <section class="container hidden" id="dashboard">
+        <h1>Welcome, <span id="welcomeName"></span>! 🎉</h1>
+        <p>Your learning journey starts here.</p>
+        <button class="secondary-btn" onclick="showPage('homePage')">
+    🏠 Back to Home
+</button>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalQuizzes">0</h3>
+                <p>Quizzes Attended</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="bestScore">0</h3>
+                <p>Best Score</p>
+            </div>
+        </div>
+
+        <h2>Available Quizzes</h2>
+        <div id="availableQuizzes"></div>
+
+        <h2>Previous Quiz History</h2>
+        <div id="history"></div>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section class="container hidden" id="teacherDashboard">
+        <h1>Welcome, <span id="teacherWelcome"></span>! 👩‍🏫</h1>
+        <p>Teacher Dashboard – Manage Your Quizzes</p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="teacherQuizCount">0</h3>
+                <p>Quizzes Created</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="teacherQuestionCount">0</h3>
+                <p>Questions Added</p>
+            </div>
+        </div>
+
+        <h2>➕ Create New Quiz</h2>
+
+        <input id="newQuizTitle" placeholder="Quiz Title">
+        <select id="newQuizSubject">
+            <option value="">Select Subject</option>
+            <option>Java</option>
+            <option>Python</option>
+            <option>DBMS</option>
+            <option>Data Structures</option>
+            <option>Operating Systems</option>
+        </select>
+
+        <select id="newQuizDifficulty">
+            <option value="">Select Difficulty</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+        </select>
+
+        <input id="newQuizDuration" type="number"
+            placeholder="Duration in minutes">
+
+        <h3>Add Questions</h3>
+
+        <input id="newQuestion" placeholder="Enter your question">
+
+        <input id="optionA" placeholder="Option A">
+        <input id="optionB" placeholder="Option B">
+        <input id="optionC" placeholder="Option C">
+        <input id="optionD" placeholder="Option D">
+
+        <select id="correctAnswer">
+            <option value="">Select Correct Answer</option>
+            <option value="0">Option A</option>
+            <option value="1">Option B</option>
+            <option value="2">Option C</option>
+            <option value="3">Option D</option>
+        </select>
+
+        <button onclick="addQuestion()">Add Question</button>
+
+        <div id="questionDraftList"></div>
+
+        <button onclick="publishQuiz()">Publish Quiz</button>
+
+        <h2>My Created Quizzes</h2>
+        <div id="teacherQuizList"></div>
+
+        <button class="logout" onclick="teacherLogout()">Logout</button>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section class="container hidden" id="quizPage">
+        <h2 id="quizTitle">Quiz</h2>
+        <p>Time Left: <span id="timer">60</span> seconds</p>
+        <p id="questionNumber"></p>
+
+        <h3 id="question"></h3>
+        <div id="options"></div>
+
+        <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+    </section>
+
+    <!-- RESULT PAGE -->
+    <section class="container hidden" id="resultPage">
+        <h1>🎉 Quiz Completed!</h1>
+        <h2>Your Result</h2>
+        <h1 id="score"></h1>
+        <p id="percentage"></p>
+
+        <h2>Answer Review</h2>
+        <div id="review"></div>
+
+        <button onclick="goDashboard()">Back to Dashboard</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
